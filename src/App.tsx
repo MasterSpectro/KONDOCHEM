@@ -1,4 +1,5 @@
 import { useState } from "react";
+import DrawWorkspace from "./modules/DrawWorkspace";
 import { getModuleById, modules } from "./modules";
 
 type ViewId = "home" | string;
@@ -55,17 +56,24 @@ function App() {
             <div className="eyebrow">MODULE SCIENTIFIQUE</div>
             <h1>KONDOCHEM {activeModule.name}</h1>
             <p className="lead">{activeModule.description}.</p>
-            <div className="module-panel">
-              <div className="panel-symbol">{activeModule.name.slice(0, 1)}</div>
-              <div>
-                <span className={activeModule.status === "in-development" ? "state state-progress" : "state"}>{activeModule.status === "in-development" ? "EN PRÉPARATION" : "PLANIFIÉ"}</span>
-                <h2>{activeModule.status === "in-development" ? "Espace de travail initial" : "Ce module sera intégré progressivement"}</h2>
-                <p>{activeModule.status === "in-development"
-                  ? "Le socle applicatif est en cours de construction. Les fonctions de dessin moléculaire seront ajoutées après évaluation et validation d'une bibliothèque chimique adaptée."
-                  : "Cette rubrique présente la place du module dans l'architecture cible. Elle ne contient pas encore de fonction scientifique opérationnelle."}</p>
-              </div>
-            </div>
-            <p className="footnote">Aucun résultat scientifique n'est calculé dans cette version de l'interface.</p>
+            {activeView === "draw" ? (
+              <>
+                <div className="eyebrow">PROTOTYPE FONCTIONNEL · DESSIN 2D</div>
+                <DrawWorkspace />
+              </>
+            ) : (
+              <>
+                <div className="module-panel">
+                  <div className="panel-symbol">{activeModule.name.slice(0, 1)}</div>
+                  <div>
+                    <span className="state">PLANIFIÉ</span>
+                    <h2>Ce module sera intégré progressivement</h2>
+                    <p>Cette rubrique présente la place du module dans l'architecture cible. Elle ne contient pas encore de fonction scientifique opérationnelle.</p>
+                  </div>
+                </div>
+                <p className="footnote">Aucun résultat scientifique n'est calculé dans cet espace.</p>
+              </>
+            )}
           </section>
         ) : (
           <section className="content">
@@ -111,7 +119,7 @@ function App() {
                 </button>
               ))}
             </div>
-            <div className="notice"><span>i</span><p><strong>Version fondatrice.</strong> Cette interface est le socle de navigation de KONDOCHEM. Les modules affichés sont des espaces prévus dans la feuille de route, et non des fonctionnalités déjà disponibles.</p></div>
+            <div className="notice"><span>i</span><p><strong>Version fondatrice.</strong> DRAW propose un prototype de dessin explicite 2D. Les autres modules sont des espaces prévus dans la feuille de route et ne contiennent pas encore de fonctions scientifiques opérationnelles.</p></div>
           </section>
         )}
       </main>

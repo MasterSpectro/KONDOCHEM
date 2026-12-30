@@ -4,9 +4,47 @@
 
 KONDOCHEM ambitionne de réunir, dans une application de bureau modulaire et *offline-first*, les principaux outils numériques du travail chimique : dessin moléculaire, visualisation 3D, traitement des spectres, chimie analytique, chimiométrie, calcul moléculaire et documentation de laboratoire.
 
-> **Statut :** projet en phase de spécification et de fondation. Les modules décrits ici constituent une vision cible ; ils ne doivent pas être considérés comme déjà implémentés.
+> **Statut :** V0.1 — fondation applicative en cours. Le dépôt contient désormais un premier socle Tauri 2 + React + TypeScript + Rust. Les modules scientifiques restent à développer et à valider.
 
-## Vision
+## Démarrage du frontend
+
+Prérequis : Node.js 22+ et npm.
+
+```bash
+npm install
+npm run dev
+```
+
+## Application de bureau
+
+Prérequis : environnement Rust stable et dépendances système Tauri 2 correspondant à votre OS.
+
+```bash
+npm install
+npm run icons
+npm run tauri dev
+```
+
+Pour générer les icônes multiplateformes, le frontend et exécuter les tests :
+
+```bash
+npm run icons
+npm test
+npm run build
+```
+
+## Application mobile Android (préversion)
+
+L'interface dispose d'une première adaptation responsive pour les petits écrans. Un workflow GitHub Actions prépare l'environnement Android, initialise la cible Tauri et tente de produire un APK arm64 de prévisualisation. Le paquet n'est considéré comme livrable qu'après réussite du workflow et test sur appareil réel.
+
+```bash
+npm run tauri -- android init
+npm run tauri -- android build --apk --target aarch64
+```
+
+Prérequis : Android Studio, Android SDK, NDK, Java 17+ et cible Rust `aarch64-linux-android`. iOS reste conditionné à un environnement macOS/Xcode.
+
+## Vision produit
 
 Construire un environnement scientifique cohérent, accessible aux étudiants et enseignants, mais suffisamment rigoureux et extensible pour les techniciens, chimistes, ingénieurs, chercheurs, laboratoires et entreprises.
 
@@ -35,35 +73,23 @@ KONDOCHEM ne vise pas à être uniquement un éditeur de structures moléculaire
 - **Interopérabilité :** privilégier les formats documentés et les échanges avec les outils scientifiques existants.
 - **Sécurité des données :** stockage local maîtrisé et sauvegardes explicites.
 
-## Architecture cible
-
-La piste technique initiale est **Tauri 2 + React + TypeScript** pour l'application de bureau, **Rust** pour les composants natifs et les calculs adaptés, **SQLite** pour les métadonnées et projets, et des moteurs scientifiques externes via des adaptateurs lorsque cela est pertinent.
-
-Cette architecture reste une proposition à valider par des prototypes et des tests de faisabilité. Aucun moteur DFT ne sera réécrit inutilement : KONDOCHEM cherchera d'abord à intégrer des moteurs éprouvés.
-
-## Feuille de route indicative
-
-1. **V0.1 — Fondations et DRAW :** socle desktop, gestion de projet, premières fonctions de dessin.
-2. **V0.2 — 3D :** visualisation et manipulation de structures.
-3. **V0.3 — ANALYTICS :** calculs analytiques et statistiques validés.
-4. **V0.4 — SPECTRA :** import et traitement spectral.
-5. **V0.5 — Projets et rapports :** format natif, traçabilité et exports.
-6. **V1.0 — Suite scientifique initiale :** intégration testée des fonctions prioritaires.
-7. **V2+ — COMPUTE, LAB, EDU et AI :** extensions après validation des fondations.
-
-Les versions et échéances seront révisées en fonction des résultats techniques, des tests scientifiques et des ressources disponibles.
-
-## Documentation
+## Architecture et documentation
 
 - [Architecture](docs/ARCHITECTURE.md)
 - [Spécifications fonctionnelles](docs/SPECIFICATIONS_FONCTIONNELLES.md)
 - [Roadmap](docs/ROADMAP.md)
 - [Stratégie de tests](docs/TEST_STRATEGY.md)
+- [Audit de sécurité des dépendances](docs/SECURITY_AUDIT_2026-12-30.md)
 - [Contribution](CONTRIBUTING.md)
 
-## Contribuer
+## Statut technique
 
-Le projet est en phase de cadrage. Avant d'ajouter une fonctionnalité scientifique, documenter son objectif, les entrées et sorties, les unités, les hypothèses, les limites et une méthode de validation indépendante. Voir [CONTRIBUTING.md](CONTRIBUTING.md).
+- Application Tauri 2 : socle créé ; CI Linux/Rust validée. Les installeurs desktop multi-OS restent à produire et tester.
+- Mobile : interface responsive initiale ; workflow Android arm64 en cours de validation. Aucun APK n'est encore déclaré stable.
+- Interface React : shell de navigation et catalogue des modules.
+- Tests : tests unitaires initiaux du catalogue de modules.
+- DRAW : prototype de dessin 2D avec placement explicite d'atomes, liaisons simples/doubles/triples, sauvegarde locale et import/export JSON. La formule et la masse comptent uniquement les atomes placés ; aucune validation de valence ou inférence d'hydrogènes n'est encore fournie.
+- SPECTRA, ANALYTICS, COMPUTE, LAB, EDU et AI : planifiés, non implémentés.
 
 ## Licence
 

@@ -73,7 +73,7 @@ KONDOCHEM ne vise pas à être uniquement un éditeur de structures moléculaire
 - Application Tauri 2 : socle créé, compilation desktop à valider sur les plateformes cibles.
 - Interface React : shell de navigation et catalogue des modules.
 - Tests : tests unitaires initiaux du catalogue de modules.
-- DRAW : espace de travail provisoire ; aucune fonction de dessin moléculaire opérationnelle à ce stade.
+- DRAW : prototype de dessin 2D avec placement explicite d'atomes, liaisons simples/doubles/triples, sauvegarde locale et import/export JSON. La formule et la masse comptent uniquement les atomes placés ; aucune validation de valence ou inférence d'hydrogènes n'est encore fournie.
 - SPECTRA, ANALYTICS, COMPUTE, LAB, EDU et AI : planifiés, non implémentés.
 
 ## Licence

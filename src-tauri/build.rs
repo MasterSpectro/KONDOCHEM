@@ -9,7 +9,13 @@ fn set_pixel(pixels: &mut [u8], x: i32, y: i32, color: [u8; 4]) {
     }
 }
 
-fn draw_line(pixels: &mut [u8], start: (i32, i32), end: (i32, i32), color: [u8; 4], thickness: i32) {
+fn draw_line(
+    pixels: &mut [u8],
+    start: (i32, i32),
+    end: (i32, i32),
+    color: [u8; 4],
+    thickness: i32,
+) {
     let (mut x0, mut y0) = start;
     let (x1, y1) = end;
     let dx = (x1 - x0).abs();

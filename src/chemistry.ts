@@ -37,7 +37,7 @@ export function calculateExplicitComposition(atoms: ExplicitAtom[]): Composition
   const hasCarbon = (counts.C ?? 0) > 0;
   const order = hasCarbon
     ? hillOrder
-    : [...hillOrder].filter((element) => element !== "C" && element !== "H").sort();
+    : (Object.keys(counts) as ElementSymbol[]).sort();
 
   const formula = order
     .filter((element) => (counts[element] ?? 0) > 0)

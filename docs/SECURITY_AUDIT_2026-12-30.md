@@ -35,6 +35,12 @@ Paquets signalés dans la sortie de l'audit :
 
 La sortie npm indique que les corrections proposées pour `vitest` et `jsdom` impliquent un changement majeur de version. Il ne faut donc pas lancer aveuglément `npm audit fix --force` : les changements doivent être faits dans une branche dédiée, suivis des tests et du build.
 
+## Ré-audit après correction
+
+Le 30 décembre 2026, les dépendances directes ont été mises à niveau : `vitest` vers `5.1.2` et `jsdom` vers `31.3.0`. Sur le commit `5c317994d05bca30a03bd7b42a553e7fc464f464`, l'installation npm a indiqué **0 vulnérabilité** et la commande `npm audit --json` a retourné un total de **0** (0 modérée, 0 élevée, 0 critique). Les tests frontend et le build ont réussi sur ce même contrôle CI.
+
+Le résultat est donc corrigé pour le graphe résolu lors de cette exécution. L'absence de lockfile npm reste une faiblesse de reproductibilité : elle doit être corrigée avant une distribution stable.
+
 ## Mesures de suivi
 
 1. Conserver ce rapport comme état initial vérifiable.

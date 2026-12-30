@@ -97,3 +97,58 @@ h1{font:600 clamp(30px,3.2vw,43px) ui-sans-serif,system-ui,sans-serif;letter-spa
 .draw-message{color:#b4d4c7;min-height:16px}
 .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media(max-width:900px){.draw-actions{margin-left:0}.composition-card{grid-template-columns:1fr}}
+
+
+/* Responsive shell: phone and small-tablet layouts */
+@media (max-width: 720px) {
+  body { min-width: 0; }
+  .app-shell { display: flex; flex-direction: column; }
+  .sidebar {
+    width: 100%; flex: 0 0 auto; padding: 12px 12px 8px;
+    border-right: 0; border-bottom: 1px solid #23313b;
+  }
+  .brand { padding: 0 5px 12px; }
+  .brand-mark { width: 30px; height: 30px; font-size: 18px; }
+  .brand-name { font-size: 12px; }
+  .brand-caption { font-size: 8px; }
+  .sidebar > .nav-label, .sidebar-bottom { display: none; }
+  .sidebar nav {
+    display: flex; gap: 5px; overflow-x: auto; overscroll-behavior-x: contain;
+    padding: 2px 0 5px; scrollbar-width: thin;
+  }
+  .sidebar > button.nav-item { display: inline-flex; width: auto; flex: 0 0 auto; margin: 0 0 5px; }
+  .sidebar nav .nav-item { width: auto; flex: 0 0 auto; white-space: nowrap; margin: 0; }
+  .nav-item { padding: 9px 10px; font-size: 11px; }
+  .nav-icon, .module-glyph { flex: 0 0 17px; }
+  .topbar { height: 52px; padding: 0 15px; }
+  .breadcrumb { font-size: 9px; }
+  .topbar-right { gap: 0; }
+  .status-pill { font-size: 8px; padding: 5px 8px; }
+  .avatar { display: none; }
+  .content { padding: 27px 15px 42px; }
+  h1 { font-size: clamp(27px, 7vw, 36px); letter-spacing: -1px; }
+  .lead { font-size: 13px; margin-bottom: 22px; }
+  .welcome-card { min-height: 0; padding: 24px 20px; }
+  .welcome-copy { max-width: none; }
+  .welcome-copy h2 { font-size: 23px; }
+  .welcome-copy p { font-size: 11px; }
+  .molecule-art { display: none; }
+  .section-heading { margin-top: 30px; }
+  .module-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .module-card { min-height: 132px; padding: 12px; }
+  .module-card-name { font-size: 12px; margin-top: 16px; }
+  .module-card-description { font-size: 9px; }
+  .module-panel { padding: 18px; gap: 14px; }
+  .draw-toolbar { gap: 13px; padding: 12px; }
+  .draw-actions { width: 100%; }
+  .draw-action { flex: 1 1 auto; }
+  .draw-canvas { aspect-ratio: 4 / 3; }
+  .composition-card { grid-template-columns: 1fr; }
+}
+@media (max-width: 390px) {
+  .status-pill { max-width: 145px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .module-grid { grid-template-columns: 1fr; }
+  .module-card { min-height: 112px; }
+  .draw-mode-row { flex-wrap: wrap; }
+  .draw-mode-row > span { width: 100%; margin-left: 0; }
+}

@@ -47,13 +47,7 @@ fn draw_line(
     }
 }
 
-fn draw_circle(
-    pixels: &mut [u8],
-    cx: i32,
-    cy: i32,
-    radius: i32,
-    color: [u8; 4],
-) {
+fn draw_circle(pixels: &mut [u8], cx: i32, cy: i32, radius: i32, color: [u8; 4]) {
     for y in -radius..=radius {
         for x in -radius..=radius {
             if x * x + y * y <= radius * radius {

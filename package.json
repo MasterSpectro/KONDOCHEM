@@ -10,7 +10,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "tauri": "tauri",
-    "icons": "tauri icon src-tauri/icons/icon.svg --output src-tauri/icons"
+    "icons": "tauri icon src-tauri/icons/icon.svg"
   },
   "dependencies": {
     "@tauri-apps/api": "^2.0.0",

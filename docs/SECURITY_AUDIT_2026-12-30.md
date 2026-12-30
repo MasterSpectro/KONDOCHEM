@@ -9,7 +9,7 @@ Commande :
 npm audit --json
 ```
 
-Le contrôle est actuellement en mode **rapport uniquement** : il ne bloque pas les tests et ne modifie pas les versions installées.
+Lors du premier audit, le contrôle était en mode **rapport uniquement**. Depuis le commit `e4c4a8ffdcdd99ab113888e187dd509c285ae1cf`, la CI exécute également `npm audit --audit-level=moderate` et bloque donc toute nouvelle vulnérabilité de sévérité modérée ou supérieure.
 
 ## Résultat observé
 
@@ -44,10 +44,9 @@ Le résultat est donc corrigé pour le graphe résolu lors de cette exécution. 
 ## Mesures de suivi
 
 1. Conserver ce rapport comme état initial vérifiable.
-2. Mettre à jour Vitest et jsdom dans une branche séparée.
-3. Relancer les tests unitaires, le build TypeScript/Vite et l'audit npm.
-4. Examiner les dépendances transitives restantes et les licences avant distribution.
-5. Ajouter et versionner un lockfile npm afin de rendre les installations reproductibles.
+2. Ajouter et versionner un lockfile npm afin de rendre les installations reproductibles.
+3. Examiner les dépendances transitives restantes et les licences avant distribution.
+4. Répéter l'audit à chaque mise à jour majeure des dépendances.
 
 ## Limites
 

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { calculateExplicitComposition, type ElementSymbol } from "../chemistry";
 
 interface Atom {
@@ -99,7 +99,7 @@ function DrawWorkspace() {
     }
   };
 
-  const addAtomAt = (event: React.MouseEvent<SVGRectElement>) => {
+  const addAtomAt = (event: MouseEvent<SVGRectElement>) => {
     if (mode !== "atom") return;
     const rect = event.currentTarget.ownerSVGElement?.getBoundingClientRect();
     if (!rect) return;

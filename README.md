@@ -21,12 +21,14 @@ Prérequis : environnement Rust stable et dépendances système Tauri 2 correspo
 
 ```bash
 npm install
+npm run icons
 npm run tauri dev
 ```
 
-Pour générer le frontend et exécuter les tests :
+Pour générer les icônes multiplateformes, le frontend et exécuter les tests :
 
 ```bash
+npm run icons
 npm test
 npm run build
 ```

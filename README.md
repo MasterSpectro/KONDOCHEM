@@ -39,7 +39,7 @@ L'interface dispose d'une première adaptation responsive pour les petits écran
 
 ```bash
 npm run tauri -- android init
-npm run tauri -- android build -- --apk --target aarch64
+npm run tauri -- android build --apk --target aarch64
 ```
 
 Prérequis : Android Studio, Android SDK, NDK, Java 17+ et cible Rust `aarch64-linux-android`. iOS reste conditionné à un environnement macOS/Xcode.
@@ -79,6 +79,7 @@ KONDOCHEM ne vise pas à être uniquement un éditeur de structures moléculaire
 - [Spécifications fonctionnelles](docs/SPECIFICATIONS_FONCTIONNELLES.md)
 - [Roadmap](docs/ROADMAP.md)
 - [Stratégie de tests](docs/TEST_STRATEGY.md)
+- [Audit de sécurité des dépendances](docs/SECURITY_AUDIT_2026-12-30.md)
 - [Contribution](CONTRIBUTING.md)
 
 ## Statut technique

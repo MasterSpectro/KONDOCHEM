@@ -33,6 +33,17 @@ npm test
 npm run build
 ```
 
+## Application mobile Android (préversion)
+
+L'interface dispose d'une première adaptation responsive pour les petits écrans. Un workflow GitHub Actions prépare l'environnement Android, initialise la cible Tauri et tente de produire un APK arm64 de prévisualisation. Le paquet n'est considéré comme livrable qu'après réussite du workflow et test sur appareil réel.
+
+```bash
+npm run tauri -- android init
+npm run tauri -- android build -- --apk --target aarch64
+```
+
+Prérequis : Android Studio, Android SDK, NDK, Java 17+ et cible Rust `aarch64-linux-android`. iOS reste conditionné à un environnement macOS/Xcode.
+
 ## Vision produit
 
 Construire un environnement scientifique cohérent, accessible aux étudiants et enseignants, mais suffisamment rigoureux et extensible pour les techniciens, chimistes, ingénieurs, chercheurs, laboratoires et entreprises.
@@ -72,7 +83,8 @@ KONDOCHEM ne vise pas à être uniquement un éditeur de structures moléculaire
 
 ## Statut technique
 
-- Application Tauri 2 : socle créé, compilation desktop à valider sur les plateformes cibles.
+- Application Tauri 2 : socle créé ; CI Linux/Rust validée. Les installeurs desktop multi-OS restent à produire et tester.
+- Mobile : interface responsive initiale ; workflow Android arm64 en cours de validation. Aucun APK n'est encore déclaré stable.
 - Interface React : shell de navigation et catalogue des modules.
 - Tests : tests unitaires initiaux du catalogue de modules.
 - DRAW : prototype de dessin 2D avec placement explicite d'atomes, liaisons simples/doubles/triples, sauvegarde locale et import/export JSON. La formule et la masse comptent uniquement les atomes placés ; aucune validation de valence ou inférence d'hydrogènes n'est encore fournie.

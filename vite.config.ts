@@ -6,6 +6,5 @@ export default defineConfig({
   clearScreen: false,
   server: { port: 1420, strictPort: true },
   envPrefix: ["VITE_", "TAURI_ENV_*"],
-  build: { target: process.env.TAURI_ENV_PLATFORM === "windows" ? "chrome最終" : "safari13" },
-  test: undefined
+  build: { target: "es2022" }
 });
